@@ -1,0 +1,32 @@
+---
+- hosts: localhost
+  gather_facts: no
+  tasks:
+    - name: Record start time for Original
+      command: date +%s%3N
+      register: t1
+    - name: Original
+      command: echo "{{ item }}"
+      with_items: [1,0,3,5,8,333,5342,23223]
+      when: item > 5
+      register: original_output
+    - name: Record end time for Original
+      command: date +%s%3N
+      register: t2
+
+    - name: Record start time for Optimized
+      command: date +%s%3N
+      register: t3
+    - name: Optimized
+      command: echo "{{ [1,0,3,5,8,333,5342,23223] | select('>', 5) | join(' ') }}"
+      register: optimized_output
+    - name: Record end time for Optimized
+      command: date +%s%3N
+      register: t4
+
+    - name: Original time
+      debug:
+        msg: "{{ (t2.stdout | int) - (t1.stdout | int) }} ms"
+    - name: Optimized time
+      debug:
+        msg: "{{ (t4.stdout | int) - (t3.stdout | int) }} ms"
