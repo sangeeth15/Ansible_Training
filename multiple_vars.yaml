@@ -5,7 +5,7 @@
   gather_facts: yes
   vars:
     package: nginx
-    temp: /tmp
+    temp: /home/ansadm/tmp
   tasks:
   - name: ensure nginx is at the latest version
     apt:
@@ -15,7 +15,7 @@
     service:
       name: '{{ package }}'
       state: started
-  - name: create a file in /tmp dir
+  - name: create a file in user-specific tmp dir
     file:
       path: '{{ temp }}/testfile1'
       state: touch
