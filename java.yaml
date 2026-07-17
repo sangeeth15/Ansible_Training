@@ -1,13 +1,13 @@
 ---
 - hosts: all
   user: ansadm
-  become: yes
-  gather_facts: yes
+  become: true
+  gather_facts: false
   tasks:
-  - name: Update APT package manager repositories cache
-    apt:
-      update_cache: yes
-  - name: Install Java using Ansible
-    apt:
-      name: openjdk-17-jre 
-      state: present 
+    - name: Update APT package manager repositories cache
+      apt:
+        update_cache: true
+    - name: Install Java using Ansible
+      apt:
+        name: openjdk-17-jre
+        state: present
