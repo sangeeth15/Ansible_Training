@@ -1,0 +1,23 @@
+---
+- hosts: localhost
+  gather_facts: no
+  vars:
+    my_items: [1,0,3,5,8,333,5342,23223]
+  tasks:
+    - name: Original
+      command: echo "{{ item }}"
+      with_items: "{{ my_items }}"
+      when: item > 5
+      register: original_output
+
+    - name: Print full command output
+      debug:
+        var: original_output
+
+    - name: Optimized
+      command: echo "{{ my_items | select('>', 5) | join(' ') }}"
+      register: optimized_output
+
+    - name: Print optimized output
+      debug:
+        var: optimized_output
